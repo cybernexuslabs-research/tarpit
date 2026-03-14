@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #e2e8f0; display: flex; }
+    .sidebar { width: 220px; min-height: 100vh; background: #1e293b; padding: 1.5rem 1rem; flex-shrink: 0; }
+    .sidebar .brand { font-size: 1.1rem; font-weight: 700; color: #f8fafc; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid #334155; }
+    .sidebar .brand span { color: #38bdf8; }
+    .nav-item { display: block; padding: .5rem .75rem; color: #94a3b8; text-decoration: none; border-radius: 4px; font-size: .9rem; margin-bottom: .2rem; }
+    .nav-item:hover, .nav-item.active { background: #334155; color: #f8fafc; }
+    .nav-section { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: #64748b; padding: .75rem .75rem .3rem; }
+    .content { flex: 1; padding: 2rem; }
+    h1 { font-size: 1.5rem; margin-bottom: 1.5rem; color: #f8fafc; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    .stat { background: #1e293b; padding: 1.2rem; border-radius: 6px; border-left: 3px solid #38bdf8; }
+    .stat .num { font-size: 1.8rem; font-weight: 700; color: #38bdf8; }
+    .stat .label { font-size: .8rem; color: #94a3b8; margin-top: .2rem; }
+    .card { background: #1e293b; border-radius: 6px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .card h2 { font-size: 1rem; margin-bottom: 1rem; color: #cbd5e1; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: #64748b; padding: .5rem .75rem; border-bottom: 1px solid #334155; }
+    td { padding: .6rem .75rem; font-size: .88rem; border-bottom: 1px solid #1a2944; }
+    .badge { display: inline-block; padding: .15rem .5rem; border-radius: 999px; font-size: .75rem; font-weight: 600; }
+    .badge-admin { background: #7c3aed22; color: #a78bfa; }
+    .badge-user  { background: #0284c722; color: #38bdf8; }
+    .badge-dev   { background: #06966722; color: #34d399; }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="brand">Corp<span>Admin</span></div>
+    <div class="nav-section">Main</div>
+    <a href="/admin" class="nav-item active">Dashboard</a>
+    <a href="/admin/users" class="nav-item">Users</a>
+    <a href="/admin/settings" class="nav-item">Settings</a>
+    <div class="nav-section">System</div>
+    <a href="/admin/logs" class="nav-item">Logs</a>
+    <a href="/admin/backup" class="nav-item">Backups</a>
+    <a href="/admin/database" class="nav-item">Database</a>
+    <div class="nav-section">Account</div>
+    <a href="/logout" class="nav-item">Logout</a>
+  </div>
+  <div class="content">
+    <h1>Dashboard</h1>
+    <div class="stats">
+      <div class="stat"><div class="num">1,247</div><div class="label">Total Users</div></div>
+      <div class="stat"><div class="num">$48,392</div><div class="label">Monthly Revenue</div></div>
+      <div class="stat"><div class="num">99.1%</div><div class="label">Uptime (30d)</div></div>
+      <div class="stat"><div class="num">23</div><div class="label">Active Sessions</div></div>
+    </div>
+    <div class="card">
+      <h2>Recent Users</h2>
+      <table>
+        <thead>
+          <tr><th>Username</th><th>Email</th><th>Role</th><th>Last Login</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>admin</td><td>admin@internal.corp</td>
+            <td><span class="badge badge-admin">Administrator</span></td><td>Just now</td>
+          </tr>
+          <tr>
+            <td>jsmith</td><td>j.smith@internal.corp</td>
+            <td><span class="badge badge-user">Manager</span></td><td>2 hours ago</td>
+          </tr>
+          <tr>
+            <td>dbaker</td><td>d.baker@internal.corp</td>
+            <td><span class="badge badge-dev">Developer</span></td><td>Yesterday</td>
+          </tr>
+          <tr>
+            <td>mwilson</td><td>m.wilson@internal.corp</td>
+            <td><span class="badge badge-user">User</span></td><td>3 days ago</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Recent Activity</h2>
+      <table>
+        <thead><tr><th>Time</th><th>Event</th><th>User</th><th>IP</th></tr></thead>
+        <tbody>
+          <tr><td>Just now</td><td>Login</td><td>admin</td><td>10.0.1.5</td></tr>
+          <tr><td>2h ago</td><td>User updated</td><td>jsmith</td><td>10.0.1.12</td></tr>
+          <tr><td>5h ago</td><td>Backup created</td><td>system</td><td>127.0.0.1</td></tr>
+          <tr><td>1d ago</td><td>Settings changed</td><td>admin</td><td>10.0.1.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

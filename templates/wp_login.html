@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In &#8249; WordPress &#8212; WordPress</title>
+  <style>
+    html { background: #f0f0f1; }
+    body { background: transparent; font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif; font-size: 13px; line-height: 1.4; color: #3c434a; }
+    a { color: #2271b1; }
+    a:hover { color: #135e96; }
+    #login { width: 320px; padding: 26px 0 26px; margin: auto; margin-top: 5%; }
+    #login h1 a { background-image: url(https://s.w.org/style/images/about/WordPress-logotype-wmark-white.png); background-size: 84px; background-position: center top; background-repeat: no-repeat; color: #1d2327; display: block; height: 84px; text-indent: -9999px; overflow: hidden; padding-bottom: 15px; width: 84px; margin: 0 auto 25px; }
+    .login form { margin-top: 0; padding: 26px 24px 46px; font-weight: 400; overflow: hidden; background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; }
+    .login form .forgetmenot { float: left; margin: 0; }
+    .login label { display: block; font-size: 14px; margin-bottom: 5px; }
+    .login input[type="text"], .login input[type="password"] { background-color: #fff; border: 1px solid #8c8f94; border-radius: 4px; box-shadow: inset 0 1px 2px rgba(0,0,0,.07); color: #2c3338; font-size: 24px; line-height: 1.33333333; width: 100%; padding: 3px 10px; outline: none; margin-bottom: 16px; }
+    .login input[type="text"]:focus, .login input[type="password"]:focus { border-color: #2271b1; box-shadow: 0 0 0 1px #2271b1; }
+    .login .button-primary { background: #2271b1; border-color: #2271b1; color: #fff; width: 100%; padding: 0 12px; font-size: 13px; line-height: 2.15384615; min-height: 30px; cursor: pointer; border-radius: 3px; border: 1px solid; font-weight: 400; }
+    .login .button-primary:hover { background: #135e96; border-color: #135e96; }
+    #login_error { background-color: #fff; border: 1px solid #c3c4c7; border-left-width: 4px; border-left-color: #d63638; box-shadow: 0 1px 1px rgba(0,0,0,.04); font-size: 13px; margin: 0 0 20px; padding: 12px; }
+    #nav { margin: 10px 0 4px; font-size: 13px; }
+    #backtoblog { font-size: 13px; margin: 4px 0 0; }
+    /* Honeytoken */
+    .hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+  </style>
+</head>
+<body class="login login-action-login wp-core-ui">
+  <div id="login">
+    <h1><a href="/" title="Powered by WordPress">WordPress</a></h1>
+    {% if error %}
+    <div id="login_error">{{ error }}</div>
+    {% endif %}
+    <form name="loginform" id="loginform" action="/wp-login.php" method="post">
+      <p>
+        <label for="user_login">Username or Email Address</label>
+        <input type="text" name="log" id="user_login" class="input" autocapitalize="none" autocomplete="username" size="20" required>
+      </p>
+      <p>
+        <label for="user_pass">Password</label>
+        <input type="password" name="pwd" id="user_pass" class="input" autocomplete="current-password" size="20" required>
+      </p>
+      <!-- Honeytoken: hidden from real users -->
+      <div class="hp" aria-hidden="true">
+        <input type="text" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <p class="forgetmenot">
+        <input name="rememberme" type="checkbox" id="rememberme" value="forever">
+        <label for="rememberme">Remember Me</label>
+      </p>
+      <p class="submit">
+        <input type="submit" name="wp-submit" id="wp-submit" class="button button-primary button-large" value="Log In">
+        <input type="hidden" name="redirect_to" value="/wp-admin/">
+        <input type="hidden" name="testcookie" value="1">
+      </p>
+    </form>
+    <p id="nav"><a href="/wp-login.php?action=lostpassword">Lost your password?</a></p>
+    <p id="backtoblog"><a href="/">&larr; Go to site</a></p>
+  </div>
+</body>
+</html>
